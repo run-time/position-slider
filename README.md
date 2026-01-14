@@ -1,2 +1,2 @@
 # position-slider
-Native Web Component for selecting a set position on a slider
+A customizable Native Web Component for selecting a set position on a slider.

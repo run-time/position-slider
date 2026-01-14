@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Position Slider Web Component - Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 60px 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .header p {
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 30px;
+    }
+
+    .demo-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      transition: box-shadow 0.2s;
+    }
+
+    .demo-card:hover {
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .demo-card h2 {
+      font-size: 1.3em;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .demo-card .description {
+      font-size: 0.9em;
+      color: #666;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    .demo-card position-slider {
+      display: block;
+      margin: 25px 0;
+    }
+
+    .code-snippet {
+      background: #f5f5f5;
+      border-left: 4px solid #667eea;
+      padding: 12px 15px;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.75em;
+      color: #333;
+      margin-top: 15px;
+      overflow-x: auto;
+      line-height: 1.4;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75em;
+      font-weight: 600;
+      margin: 2px;
+      margin-bottom: 15px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .section-divider {
+      grid-column: 1 / -1;
+      height: 1px;
+      background: #eee;
+      margin: 20px 0;
+    }
+
+    .section-title {
+      grid-column: 1 / -1;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+
+    .section-title h2 {
+      font-size: 1.8em;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .output-box {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 12px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.85em;
+      color: #667eea;
+      font-weight: 600;
+      min-height: 30px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>Position Slider</h1>
+      <p>A flexible, customizable web component for selecting from predefined positions</p>
+    </div>
+
+    <div class="grid">
+      <!-- ========== BASIC EXAMPLES ========== -->
+      <div class="section-title">
+        <h2>🎯 Basic Examples</h2>
+      </div>
+
+      <!-- Basic Slider -->
+      <div class="demo-card">
+        <h2>Simple Slider</h2>
+        <p class="description">Most basic usage with default styling</p>
+        <div class="features">
+          <span class="feature-tag">Default</span>
+        </div>
+        <position-slider values="Option 1, Option 2, Option 3, Option 4"></position-slider>
+        <div class="code-snippet">&lt;position-slider values="Option 1, Option 2, Option 3, Option
+          4"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+      <!-- With Label -->
+      <div class="demo-card">
+        <h2>With Label</h2>
+        <p class="description">Display a descriptive label with the value</p>
+        <div class="features">
+          <span class="feature-tag">label</span>
+        </div>
+        <position-slider values="Small, Medium, Large, Extra Large" label="Size"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Small, Medium, Large, Extra
+          Large"<br />label="Size"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+      <!-- ========== TICKS & LABELS ========== -->
+      <div class="section-title">
+        <h2>📍 Tick Marks & Labels</h2>
+      </div>
+
+      <!-- With Ticks -->
+      <div class="demo-card">
+        <h2>Show Tick Marks</h2>
+        <p class="description">Display tick marks and labels at each position</p>
+        <div class="features">
+          <span class="feature-tag">show-ticks</span>
+          <span class="feature-tag">label</span>
+        </div>
+        <position-slider values="Q1, Q2, Q3, Q4" label="Quarter" show-ticks="true"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Q1, Q2, Q3,
+          Q4"<br />label="Quarter"<br />show-ticks="true"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+      <!-- Hide Label -->
+      <div class="demo-card">
+        <h2>Hide Main Label</h2>
+        <p class="description">Show only tick marks without the main label</p>
+        <div class="features">
+          <span class="feature-tag">show-ticks</span>
+          <span class="feature-tag">show-label=false</span>
+        </div>
+        <position-slider values="Jan, Feb, Mar, Apr, May, Jun" show-ticks="true" show-label="false"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Jan, Feb, Mar, Apr, May,
+          Jun"<br />show-ticks="true"<br />show-label="false"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+      <!-- ========== COLORS & GRADIENTS ========== -->
+      <div class="section-title">
+        <h2>🎨 Colors & Gradients</h2>
+      </div>
+
+      <!-- Solid Color -->
+      <div class="demo-card">
+        <h2>Custom Solid Color</h2>
+        <p class="description">Change the slider fill color with a custom color</p>
+        <div class="features">
+          <span class="feature-tag">color</span>
+          <span class="feature-tag">label</span>
+        </div>
+        <position-slider values="Low, Normal, High, Critical" label="Priority" color="#e74c3c"
+          selected-label-color="#c0392b"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Low, Normal, High,
+          Critical"<br />label="Priority"<br />color="#e74c3c"<br />selected-label-color="#c0392b"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- 2-Color Gradient -->
+      <div class="demo-card">
+        <h2>2-Color Gradient</h2>
+        <p class="description">Linear gradient from left color to right color</p>
+        <div class="features">
+          <span class="feature-tag">left-color</span>
+          <span class="feature-tag">right-color</span>
+        </div>
+        <position-slider values="Cold, Cool, Warm, Hot" label="Temperature" show-ticks="true" left-color="#3498db"
+          right-color="#e74c3c"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Cold, Cool, Warm,
+          Hot"<br />label="Temperature"<br />show-ticks="true"<br />left-color="#3498db"<br />right-color="#e74c3c"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- 3-Color Gradient -->
+      <div class="demo-card">
+        <h2>3-Color Gradient</h2>
+        <p class="description">Gradient through left, middle, and right colors</p>
+        <div class="features">
+          <span class="feature-tag">left-color</span>
+          <span class="feature-tag">middle-color</span>
+          <span class="feature-tag">right-color</span>
+        </div>
+        <position-slider values="Low Risk, Medium Risk, High Risk, Critical Risk" label="Risk" show-ticks="true"
+          left-color="#27ae60" middle-color="#f39c12" right-color="#e74c3c"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Low Risk, Medium Risk, High Risk, Critical
+          Risk"<br />label="Risk"<br />show-ticks="true"<br />left-color="#27ae60"<br />middle-color="#f39c12"<br />right-color="#e74c3c"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- Rainbow Gradient -->
+      <div class="demo-card">
+        <h2>Rainbow Gradient</h2>
+        <p class="description">Colorful 3-color gradient for fun displays</p>
+        <div class="features">
+          <span class="feature-tag">3-color gradient</span>
+          <span class="feature-tag">show-ticks</span>
+        </div>
+        <position-slider values="Red, Purple, Blue, Green, Yellow" label="Color" show-ticks="true" left-color="#FF1744"
+          middle-color="#7C4DFF" right-color="#00E676"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Red, Purple, Blue, Green,
+          Yellow"<br />label="Color"<br />show-ticks="true"<br />left-color="#FF1744"<br />middle-color="#7C4DFF"<br />right-color="#00E676"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- Selected Label Color -->
+      <div class="demo-card">
+        <h2>Selected Label Color</h2>
+        <p class="description">Customize the tooltip background color</p>
+        <div class="features">
+          <span class="feature-tag">selected-label-color</span>
+          <span class="feature-tag">left-color</span>
+          <span class="feature-tag">right-color</span>
+        </div>
+        <position-slider values="Soft, Normal, Firm" label="Comfort" show-ticks="true" left-color="#9b59b6"
+          right-color="#e67e22" selected-label-color="#666888"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Soft, Normal,
+          Firm"<br />label="Comfort"<br />show-ticks="true"<br />left-color="#9b59b6"<br />right-color="#e67e22"<br />selected-label-color="#666888"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- ========== INITIAL VALUES ========== -->
+      <div class="section-title">
+        <h2>⚙️ Initial Values & State</h2>
+      </div>
+
+      <!-- Default at Start -->
+      <div class="demo-card">
+        <h2>Default at Start (First)</h2>
+        <p class="description">Position starts at the first value by default</p>
+        <div class="features">
+          <span class="feature-tag">Default behavior</span>
+        </div>
+        <position-slider values="Off, Low, Medium, High" label="Intensity" show-ticks="true"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Off, Low, Medium,
+          High"<br />label="Intensity"<br />show-ticks="true"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+      <!-- Current Value at Middle -->
+      <div class="demo-card">
+        <h2>Start at Middle</h2>
+        <p class="description">Set initial position with current-value attribute</p>
+        <div class="features">
+          <span class="feature-tag">current-value</span>
+        </div>
+        <position-slider values="Mute, Very Low, Low, Medium, High, Very High, Maximum" label="Volume"
+          current-value="Medium"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Mute, Very Low, Low, Medium, High, Very High,
+          Maximum"<br />label="Volume"<br />current-value="Medium"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+      <!-- Current Value at End -->
+      <div class="demo-card">
+        <h2>Start at End</h2>
+        <p class="description">Set initial position to the last value</p>
+        <div class="features">
+          <span class="feature-tag">current-value</span>
+        </div>
+        <position-slider values="Night, Evening, Afternoon, Morning, Pre-Dawn" label="Time of Day"
+          current-value="Pre-Dawn" show-ticks="true"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Night, Evening, Afternoon, Morning,
+          Pre-Dawn"<br />label="Time of
+          Day"<br />current-value="Pre-Dawn"<br />show-ticks="true"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+      <!-- ========== USE CASES ========== -->
+      <div class="section-title">
+        <h2>💡 Real-World Use Cases</h2>
+      </div>
+
+      <!-- Time Duration -->
+      <div class="demo-card">
+        <h2>Time Duration</h2>
+        <p class="description">Select meeting or task duration</p>
+        <div class="features">
+          <span class="feature-tag">use-case</span>
+          <span class="feature-tag">label</span>
+        </div>
+        <position-slider values="15 min, 30 min, 45 min, 1 hour, 2 hours, 4 hours" label="Duration" show-ticks="true"
+          left-color="#3498db" right-color="#e74c3c"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="15 min, 30 min, 45 min, 1 hour, 2 hours, 4
+          hours"<br />label="Duration"<br />show-ticks="true"<br />left-color="#3498db"<br />right-color="#e74c3c"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- Difficulty Level -->
+      <div class="demo-card">
+        <h2>Difficulty Level</h2>
+        <p class="description">Game or task difficulty selection</p>
+        <div class="features">
+          <span class="feature-tag">use-case</span>
+          <span class="feature-tag">3-color gradient</span>
+        </div>
+        <position-slider values="Easy, Normal, Hard, Nightmare, Impossible" label="Difficulty" show-ticks="true"
+          current-value="Normal" left-color="#2ecc71" middle-color="#f39c12" right-color="#e74c3c"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Easy, Normal, Hard, Nightmare,
+          Impossible"<br />label="Difficulty"<br />show-ticks="true"<br />current-value="Normal"<br />left-color="#2ecc71"<br />middle-color="#f39c12"<br />right-color="#e74c3c"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- Quality Level -->
+      <div class="demo-card">
+        <h2>Quality/Resolution</h2>
+        <p class="description">Video or image quality selection</p>
+        <div class="features">
+          <span class="feature-tag">use-case</span>
+          <span class="feature-tag">gradient</span>
+        </div>
+        <position-slider values="Low (360p), Medium (720p), High (1080p), Ultra (4K), Maximum (8K)" label="Quality"
+          show-ticks="true" current-value="High (1080p)" left-color="#95a5a6" right-color="#3498db"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Low (360p), Medium (720p), High (1080p), Ultra (4K),
+          Maximum (8K)"<br />label="Quality"<br />show-ticks="true"<br />current-value="High
+          (1080p)"<br />left-color="#95a5a6"<br />right-color="#3498db"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+      <!-- Impact Assessment -->
+      <div class="demo-card">
+        <h2>Impact Assessment</h2>
+        <p class="description">Evaluate severity or impact</p>
+        <div class="features">
+          <span class="feature-tag">use-case</span>
+          <span class="feature-tag">3-color</span>
+        </div>
+        <position-slider values="Minimal, Low, Medium, High, Severe" label="Impact" show-ticks="true"
+          current-value="Medium" left-color="#27ae60" middle-color="#f39c12" right-color="#c0392b"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Minimal, Low, Medium, High,
+          Severe"<br />label="Impact"<br />show-ticks="true"<br />current-value="Medium"<br />left-color="#27ae60"<br />middle-color="#f39c12"<br />right-color="#c0392b"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- ========== INTERACTIVE EXAMPLES ========== -->
+      <div class="section-title">
+        <h2>🎮 Interactive Examples</h2>
+      </div>
+
+      <!-- With Event Output -->
+      <div class="demo-card">
+        <h2>With Change Events</h2>
+        <p class="description">Listen for change events and update content</p>
+        <div class="features">
+          <span class="feature-tag">change-event</span>
+          <span class="feature-tag">callback</span>
+        </div>
+        <position-slider id="interactive-slider" values="Pending, In Progress, Review, Approved" label="Status"
+          show-ticks="true" left-color="#95a5a6" middle-color="#f39c12" right-color="#27ae60"></position-slider>
+        <div class="output-box" id="output-display">Current: Pending</div>
+        <div class="code-snippet">slider.addEventListener('change', (e) =>
+          {<br />&nbsp;&nbsp;console.log(e.detail.value);<br />});</div>
+      </div>
+
+      <!-- Programmatic Control -->
+      <div class="demo-card">
+        <h2>Programmatic Control</h2>
+        <p class="description">Update slider value with JavaScript</p>
+        <div class="features">
+          <span class="feature-tag">API</span>
+          <span class="feature-tag">property</span>
+        </div>
+        <position-slider id="programmatic-slider" values="Step 1, Step 2, Step 3, Step 4, Step 5" label="Progress"
+          show-ticks="true" current-value="Step 1" left-color="#3498db" right-color="#2ecc71"></position-slider>
+        <button id="prog-button"
+          style="margin-top: 12px; padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">Next
+          Step</button>
+        <div class="code-snippet">slider.value = 'Step 3';<br />// or<br />slider.index = 2;</div>
+      </div>
+
+      <!-- ========== COMPLEX COMBINATIONS ========== -->
+      <div class="section-title">
+        <h2>🔧 Advanced Combinations</h2>
+      </div>
+
+      <!-- All Features -->
+      <div class="demo-card">
+        <h2>All Features Combined</h2>
+        <p class="description">Label + Ticks + 3-Color Gradient + Custom Tooltip</p>
+        <div class="features">
+          <span class="feature-tag">label</span>
+          <span class="feature-tag">show-ticks</span>
+          <span class="feature-tag">3-color</span>
+          <span class="feature-tag">custom-label-color</span>
+        </div>
+        <position-slider values="Critical, High, Medium, Low, Minimal" label="Security Level" show-ticks="true"
+          current-value="Medium" left-color="#e74c3c" middle-color="#f39c12" right-color="#27ae60"
+          selected-label-color="#34495e"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Critical, High, Medium, Low,
+          Minimal"<br />label="Security
+          Level"<br />show-ticks="true"<br />current-value="Medium"<br />left-color="#e74c3c"<br />middle-color="#f39c12"<br />right-color="#27ae60"<br />selected-label-color="#34495e"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- Long Values -->
+      <div class="demo-card">
+        <h2>Many Options</h2>
+        <p class="description">Slider with 8+ options and full styling</p>
+        <div class="features">
+          <span class="feature-tag">many-values</span>
+          <span class="feature-tag">gradient</span>
+        </div>
+        <position-slider values="Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday" label="Day"
+          show-ticks="true" left-color="#9b59b6" right-color="#e74c3c"></position-slider>
+        <div class="code-snippet">&lt;position-slider<br />values="Sunday, Monday, ...,
+          Saturday"<br />label="Day"<br />show-ticks="true"<br />left-color="#9b59b6"<br />right-color="#e74c3c"&gt;&lt;/position-slider&gt;
+        </div>
+      </div>
+
+      <!-- Minimal Configuration -->
+      <div class="demo-card">
+        <h2>Minimal Config</h2>
+        <p class="description">Just values required - everything else is optional</p>
+        <div class="features">
+          <span class="feature-tag">minimal</span>
+          <span class="feature-tag">required-only</span>
+        </div>
+        <position-slider values="Yes, No"></position-slider>
+        <div class="code-snippet">&lt;position-slider values="Yes, No"&gt;&lt;/position-slider&gt;</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="./position-slider.js"></script>
+  <script>
+    // Interactive example: Event output
+    const interactiveSlider = document.getElementById('interactive-slider');
+    const outputDisplay = document.getElementById('output-display');
+
+    interactiveSlider.addEventListener('change', (e) => {
+      outputDisplay.textContent = `Current: ${e.detail.value}`;
+    });
+
+    // Programmatic control example
+    const progSlider = document.getElementById('programmatic-slider');
+    const progButton = document.getElementById('prog-button');
+
+    progButton.addEventListener('click', () => {
+      const nextIndex = (progSlider.index + 1) % progSlider.getAttribute('values').split(',').length;
+      progSlider.index = nextIndex;
+    });
+
+    // Log all changes to console
+    document.querySelectorAll('position-slider').forEach((slider, i) => {
+      slider.addEventListener('change', (e) => {
+        console.log(`Slider ${i + 1}:`, e.detail);
+      });
+    });
+  </script>
+</body>
+
+</html>

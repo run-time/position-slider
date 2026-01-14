@@ -1,0 +1,13 @@
+{
+  "name": "position-slider",
+  "version": "1.0.0",
+  "description": "Native Web Component for selecting a set position on a slider",
+  "type": "module",
+  "scripts": {
+    "start": "open index.html",
+    "dev": "open index.html",
+    "build": "echo 'No build needed for static site'"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
